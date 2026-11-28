@@ -11,8 +11,10 @@ datasource db {
 }
 
 model Post {
-  id        Int      @id @default(autoincrement())
-  content   String
-  postedBy  String   @db.VarChar(255)
-  createdAt DateTime @db.Timestamptz(6) @default(now())
+  id         Int      @id @default(autoincrement())
+  content    String
+  category   String   @default("夜ごはん") @db.VarChar(50)
+  isFavorite Boolean  @default(false)
+  postedBy   String   @db.VarChar(255)
+  createdAt  DateTime @db.Timestamptz(6) @default(now())
 }
