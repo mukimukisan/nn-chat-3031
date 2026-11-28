@@ -56,7 +56,7 @@ html(lang="ja")
             i.bi-gear-fill.ms-1
           ul.dropdown-menu.dropdown-menu-end(aria-labelledby="menu")
             li
-- const changeThemeText = (currentTheme === 'light' ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+              - const changeThemeText = (currentTheme === 'light' ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
               a.dropdown-item(href="/changeTheme") #{changeThemeText}
               a.dropdown-item(href="/logout") ログアウト
 
@@ -69,14 +69,14 @@ html(lang="ja")
         p まだメモがありません。下のフォームから献立や買い物メモを残してみよう！
 
     each post in posts
-- const cardClass = (user === post.postedBy ? 'card my-3 card-cafe-mine' : 'card my-3 card-cafe')
-- let badgeClass = 'bg-secondary'
-- let categoryLabel = post.category || '夜ごはん'
-- if (categoryLabel === '朝ごはん') { badgeClass = 'bg-info text-dark'; categoryLabel = '🌅 朝ごはん'; }
-- else if (categoryLabel === '昼ごはん') { badgeClass = 'bg-success'; categoryLabel = '☀️ 昼ごはん'; }
-- else if (categoryLabel === '夜ごはん') { badgeClass = 'bg-primary'; categoryLabel = '🌙 夜ごはん'; }
-- else if (categoryLabel === '買い物リスト') { badgeClass = 'bg-warning text-dark'; categoryLabel = '🛒 買い物リスト'; }
-- else if (categoryLabel === '時短・作り置き') { badgeClass = 'bg-danger'; categoryLabel = '⚡ 時短・作り置き'; }
+      - const cardClass = (user === post.postedBy ? 'card my-3 card-cafe-mine' : 'card my-3 card-cafe')
+      - let badgeClass = 'bg-secondary'
+      - let categoryLabel = post.category || '夜ごはん'
+      - if (categoryLabel === '朝ごはん') { badgeClass = 'bg-info text-dark'; categoryLabel = '🌅 朝ごはん'; }
+      - else if (categoryLabel === '昼ごはん') { badgeClass = 'bg-success'; categoryLabel = '☀️ 昼ごはん'; }
+      - else if (categoryLabel === '夜ごはん') { badgeClass = 'bg-primary'; categoryLabel = '🌙 夜ごはん'; }
+      - else if (categoryLabel === '買い物リスト') { badgeClass = 'bg-warning text-dark'; categoryLabel = '🛒 買い物リスト'; }
+      - else if (categoryLabel === '時短・作り置き') { badgeClass = 'bg-danger'; categoryLabel = '⚡ 時短・作り置き'; }
       div(class=cardClass)
         div.card-body
           div.d-flex.justify-content-between.align-items-center.mb-2
@@ -85,7 +85,7 @@ html(lang="ja")
               h5.card-title.mb-0.fs-6 #{post.postedBy}
                 if post.postedBy === 'admin'
                   i.bi-patch-check-fill.ms-1.text-warning
-- const tooltipTitle = `<small>${post.absoluteCreatedAt}</small>`
+            - const tooltipTitle = `<small>${post.absoluteCreatedAt}</small>`
             small.text-muted(data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title=tooltipTitle) #{post.relativeCreatedAt}
           p.card-text.lead.mb-0(style="white-space: pre-wrap;") #{post.content}
         div.card-footer.bg-transparent.border-0.d-flex.justify-content-end.gap-2.pt-0
@@ -100,7 +100,7 @@ html(lang="ja")
               button(type="submit").btn.btn-outline-secondary.btn-sm.rounded-pill
                 i.bi-star.me-1
                 | リピ確定
-- const isDeletable = (user === post.postedBy || user === 'admin')
+          - const isDeletable = (user === post.postedBy || user === 'admin')
           if isDeletable
             form(method="post" action="/posts/delete")
               input(type="hidden" name="id" value=post.id)
