@@ -74,8 +74,12 @@ html(lang="ja")
               input(type="hidden" name="oneTimeToken" value=oneTimeToken)
               button(type="submit").btn.btn-outline-danger.btn-sm.rounded-pill
                 i.bi-trash
-    div.fixed-bottom.p-4.bg-body.form-cafe.shadow-lg
+    div.fixed-bottom.p-3.bg-body.form-cafe.shadow-lg
       form(method="post" action="/posts" name="message-form").container-fluid.row.g-2
+        div.col-12.d-flex.gap-2.flex-wrap
+          button(type="button" data-template="menu").btn.btn-outline-secondary.btn-sm.rounded-pill 🍳 献立テンプレ
+          button(type="button" data-template="shopping").btn.btn-outline-secondary.btn-sm.rounded-pill 🛒 買い物リスト
+          button(type="button" data-template="quick").btn.btn-outline-secondary.btn-sm.rounded-pill ⏱️ 時短メモ
         div.col-12
           textarea(name="content" rows="3" placeholder="今日の献立や買い物メモを入力…（Ctrl+Enterで送信）").form-control.rounded-3
           input(type="hidden" name="oneTimeToken" value=oneTimeToken)
