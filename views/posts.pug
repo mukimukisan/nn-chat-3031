@@ -10,46 +10,79 @@ html(lang="ja")
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.0/font/bootstrap-icons.css")
     link(rel="stylesheet" href="style.css")
     title 今日の献立メモ
+    style.
+      body[data-bs-theme="light"] {
+        background-color: #fdfaf2;
+        color: #4a3b32;
+      }
+      .navbar-cafe {
+        background-color: #5c4033;
+      }
+      .card-cafe {
+        border-radius: 16px;
+        border: 1px solid #eadbc8;
+        box-shadow: 0 3px 10px rgba(92, 64, 51, 0.06);
+      }
+      .card-cafe-mine {
+        border-radius: 16px;
+        border: 2px solid #d97706;
+        box-shadow: 0 3px 10px rgba(217, 119, 6, 0.1);
+      }
+      .btn-cafe {
+        background-color: #d97706;
+        border-color: #d97706;
+        color: #ffffff;
+        border-radius: 10px;
+      }
+      .btn-cafe:hover {
+        background-color: #b45309;
+        border-color: #b45309;
+        color: #ffffff;
+      }
+      .form-cafe {
+        border-top: 2px solid #eadbc8;
+      }
   body.container.overflow-scroll(data-bs-theme=currentTheme)
-    nav.navbar.fixed-top.bg-dark
+    nav.navbar.fixed-top.navbar-cafe.shadow-sm
       div.container-fluid
-        h1.text-light.navbar-brand.mx-auto 今日の献立メモ
-          i.bi-chat-dots-fill.ms-1
+        h1.text-light.navbar-brand.mx-auto.mb-0 今日の献立メモ
+          i.bi-cup-hot-fill.ms-2
         div.dropdown
           button.btn.btn-outline-light.dropdown-toggle(type="button" id="menu" data-bs-toggle="dropdown" aria-expanded="false") #{user}
             i.bi-gear-fill.ms-1
           ul.dropdown-menu.dropdown-menu-end(aria-labelledby="menu")
             li
-              - const changeThemeText = (currentTheme === 'light' ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
+- const changeThemeText = (currentTheme === 'light' ? 'ダークモードに切り替え' : 'ライトモードに切り替え');
               a.dropdown-item(href="/changeTheme") #{changeThemeText}
               a.dropdown-item(href="/logout") ログアウト
     each post in posts
-      - const cardClass = (user === post.postedBy ? 'card my-3 border-primary' : 'card my-3')
+- const cardClass = (user === post.postedBy ? 'card my-3 card-cafe-mine' : 'card my-3 card-cafe')
       div(class=cardClass)
         div.card-body
-          div.d-flex.justify-content-between
-            h5.card-title #{post.postedBy}
+          div.d-flex.justify-content-between.align-items-center.mb-2
+            h5.card-title.mb-0 #{post.postedBy}
               if post.postedBy === 'admin'
-                i.bi-patch-check-fill.ms-1
-            - const tooltipTitle = `<small>${post.absoluteCreatedAt}</small>`
-            small.card-text.float-end(data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title=tooltipTitle) #{post.relativeCreatedAt}
-          p.card-text.lead #{post.content}
-        - const isDeletable = (user === post.postedBy || user === 'admin')
+                i.bi-patch-check-fill.ms-1.text-warning
+- const tooltipTitle = `<small>${post.absoluteCreatedAt}</small>`
+            small.text-muted(data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" title=tooltipTitle) #{post.relativeCreatedAt}
+          p.card-text.lead(style="white-space: pre-wrap;") #{post.content}
+- const isDeletable = (user === post.postedBy || user === 'admin')
         if isDeletable
-          div.card-footer.d-flex.justify-content-end
+          div.card-footer.bg-transparent.border-0.d-flex.justify-content-end.pt-0
             form(method="post" action="/posts/delete")
               input(type="hidden" name="id" value=post.id)
               input(type="hidden" name="oneTimeToken" value=oneTimeToken)
-              button(type="submit").btn.btn-outline-danger.btn-sm
+              button(type="submit").btn.btn-outline-danger.btn-sm.rounded-pill
                 i.bi-trash
-    div.fixed-bottom.p-4.bg-body
-      form(method="post" action="/posts" name="message-form").container-fluid.row.g-3
+    div.fixed-bottom.p-4.bg-body.form-cafe.shadow-lg
+      form(method="post" action="/posts" name="message-form").container-fluid.row.g-2
         div.col-12
-          textarea(name="content" rows="4" placeholder="Ctrl(Command)+Enterで送信できます").form-control
+          textarea(name="content" rows="3" placeholder="今日の献立や買い物メモを入力…（Ctrl+Enterで送信）").form-control.rounded-3
           input(type="hidden" name="oneTimeToken" value=oneTimeToken)
         div.col-12
-          button(type="submit").btn.btn-primary.float-end
-            i.bi-send
+          button(type="submit").btn.btn-cafe.float-end.px-4
+            i.bi-pencil-square.me-1
+            | メモを残す
 
     script(src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
       integrity="sha256-qlPVgvl+tZTCpcxYJFdHB/m6mDe84wRr+l81VoYPTgQ="
