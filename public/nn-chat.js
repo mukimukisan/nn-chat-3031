@@ -35,3 +35,26 @@ const tooltipTriggerElements = document.querySelectorAll('[data-bs-toggle="toolt
 tooltipTriggerElements.forEach((tooltipTriggerElement) => {
   new bootstrap.Tooltip(tooltipTriggerElement);
 });
+
+// 定型文ショートカットボタンの処理
+const templates = {
+  menu: '【主菜】\n【副菜】\n【汁物】',
+  shopping: '【買うもの】\n・\n・\n・',
+  quick: '【メニュー】\n【所要時間】約15分\n【ポイント】'
+};
+
+const templateButtons = document.querySelectorAll('[data-template]');
+templateButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const key = button.getAttribute('data-template');
+    const text = templates[key];
+    if (!text) return;
+
+    if (textareaElement.value.trim() === '') {
+      textareaElement.value = text;
+    } else {
+      textareaElement.value += '\n' + text;
+    }
+    textareaElement.focus();
+  });
+});
